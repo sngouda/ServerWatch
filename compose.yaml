@@ -1,0 +1,34 @@
+services:
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: serverwatch-db
+      DB_NAME: serverwatch
+      DB_USER: serverwatch_user
+      DB_PORT: "5432"
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    networks:
+      - serverwatch-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5001:5001"
+    networks:
+      - serverwatch-network
+    restart: unless-stopped
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+
+networks:
+  serverwatch-network:
+    external: true
+    name: serverwatch-network

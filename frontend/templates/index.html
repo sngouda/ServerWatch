@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServerWatch | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>ServerWatch</h2>
+                <p>Infrastructure Management</p>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Servers</a>
+                <a href="#" class="nav-link">Health History</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Monitor and manage your servers</p>
+                </div>
+
+                <button id="add-server-btn" type="button">
+                    + Add Server
+                </button>
+            </header>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Servers</h3>
+                    <p id="total-servers">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Online</h3>
+                    <p id="online-servers">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Offline</h3>
+                    <p id="offline-servers">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Never Checked</h3>
+                    <p id="never-checked-servers">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- Add Server Modal -->
+            <div id="add-server-modal" class="modal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Register New Server</h2>
+
+                        <button
+                            type="button"
+                            id="close-modal-btn"
+                            class="close-modal-btn">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="add-server-form">
+
+                        <div class="form-group">
+                            <label for="server-name">Server Name</label>
+
+                            <input
+                                type="text"
+                                id="server-name"
+                                placeholder="Example: Web-Server-01"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="server-hostname">
+                                Hostname / IP Address
+                            </label>
+
+                            <input
+                                type="text"
+                                id="server-hostname"
+                                placeholder="Example: google.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="server-port">Port</label>
+
+                            <input
+                                type="number"
+                                id="server-port"
+                                min="1"
+                                max="65535"
+                                placeholder="Example: 443"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="server-environment">
+                                Environment
+                            </label>
+
+                            <select id="server-environment" required>
+                                <option value="">Select Environment</option>
+                                <option value="Development">Development</option>
+                                <option value="Testing">Testing</option>
+                                <option value="Production">Production</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="server-description">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="server-description"
+                                rows="3"
+                                placeholder="Optional server description">
+                            </textarea>
+                        </div>
+
+                        <div id="form-message"></div>
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                id="cancel-modal-btn">
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="save-server-btn">
+                                Save Server
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- Server Inventory -->
+            <section class="server-section">
+
+                <div class="section-header">
+                    <h2>Server Inventory</h2>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Server Name</th>
+                            <th>Hostname</th>
+                            <th>Port</th>
+                            <th>Environment</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="server-table-body">
+
+                        <tr>
+                            <td colspan="6">Loading servers...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
